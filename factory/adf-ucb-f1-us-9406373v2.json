@@ -1,0 +1,11 @@
+{
+	"name": "adf-ucb-f1-us-9406373v2",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus"
+}
