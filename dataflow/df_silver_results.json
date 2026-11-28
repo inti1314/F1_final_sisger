@@ -78,7 +78,7 @@
 				"          position = iif(isNull(position) || !regexMatch(toString(position), '^[0-9]+$'), toShort(null()), toShort(toString(position))),",
 				"          positionOrder = toShort(positionOrder),",
 				"          laps = toShort(laps),",
-				"          fastestLap = iif(isNull(fastestLap) || !regexMatch(toString(fastestLap), '^[0-9]+$'), toShort(null()), toShort(toString(fastestLap))),",
+				"          fastestLap = iif(isNull(fastestLapSpeed) || !regexMatch(trim(toString(fastestLapSpeed)), '^[0-9]+([.][0-9]+)?$'), toFloat(null()), toFloat(trim(toString(fastestLapSpeed)))),",
 				"          rank = iif(isNull(rank) || !regexMatch(toString(rank), '^[0-9]+$'), toShort(null()), toShort(toString(rank)))) ~> derivedColumn2",
 				"derivedColumn2 derive(points = toDecimal(points, 6, 2),",
 				"          milliseconds = iif(isNull(milliseconds) || !regexMatch(toString(milliseconds), '^[0-9]+$'), toLong(null()), toLong(toString(milliseconds))),",
@@ -112,7 +112,21 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          result_id = resultId,",
+				"          race_id = raceId,",
+				"          driver_id = driverId,",
+				"          constructor_id = constructorId,",
+				"          status_id = statusId,",
+				"          grid_position = grid,",
+				"          final_position = position,",
+				"          position_order = positionOrder,",
+				"          points,",
+				"          laps_completed = laps,",
+				"          race_time_ms = milliseconds,",
+				"          fastest_lap_speed_kph = fastestLapSpeed",
+				"     )) ~> sink1"
 			]
 		}
 	}

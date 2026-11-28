@@ -63,6 +63,9 @@
 				"     skipDuplicateMapOutputs: true,",
 				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
+				"          nationality,",
+				"          constructor_ref = constructorRef,",
+				"          constructor_name = name,",
 				"          nationality",
 				"     )) ~> sink1"
 			]

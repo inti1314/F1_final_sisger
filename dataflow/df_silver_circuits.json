@@ -74,17 +74,14 @@
 				"     skipDuplicateMapOutputs: true,",
 				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
-				"          circuitId,",
-				"          circuitRef,",
-				"          name,",
+				"          circuit_id = circuitId,",
+				"          circuit_ref = circuitRef,",
+				"          circuit_name = name,",
 				"          location,",
 				"          country,",
-				"          lat,",
-				"          lng,",
-				"          alt,",
-				"          url,",
-				"          {_source_file},",
-				"          {_ingested_at}",
+				"          latitude = lat,",
+				"          longitude = lng,",
+				"          altitude_m = alt",
 				"     )) ~> sink1"
 			]
 		}
