@@ -65,7 +65,8 @@
 				"     mapColumn(",
 				"          status_id = statusId,",
 				"          status_description = status,",
-				"          status_category",
+				"          status_category,",
+				"          is_finished_flag",
 				"     )) ~> sink1"
 			]
 		}
