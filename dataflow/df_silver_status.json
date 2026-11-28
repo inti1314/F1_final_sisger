@@ -64,7 +64,8 @@
 				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
 				"          status_id = statusId,",
-				"          status_description = status",
+				"          status_description = status,",
+				"          status_category",
 				"     )) ~> sink1"
 			]
 		}
